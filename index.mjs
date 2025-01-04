@@ -1,23 +1,24 @@
-const express = require("express");
-const cors = require("cors");
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import { GoogleGenerativeAI } from "@google/generative-ai";
+
 const app = express();
 app.use(cors());
 app.use(express.json());
-require("dotenv").config();
+dotenv.config();
 
 const PORT = process.env.PORT || 2024;
-const { GoogleGenerativeAI } = require("@google/generative-ai");
 
 const caceAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY);
 
-app.listen(PORT, () => console.log(`cace is at port: ${PORT}`));
+app.listen(PORT, () => console.log(`Live at port: ${PORT}`));
 
 app.post("/cace", async (req, res) => {
     try {
         const model = caceAI.getGenerativeModel({ model: process.env.GEMINI_MODEL });
         const msg = model.startChat({
-            history: req.body.history,
-            
+            history: req.body.history,            
         });
         const message = req.body.message;
 
