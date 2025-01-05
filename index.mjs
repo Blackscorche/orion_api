@@ -1,18 +1,36 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import morgan from "morgan";
+import bodyParser from "body-parser";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 const app = express();
 app.use(cors());
+app.use(bodyParser.urlencoded({extended: true}));
+app.use(bodyParser.json());
 app.use(express.json());
+app.use(morgan("dev"));
 dotenv.config();
 
 const PORT = process.env.PORT || 2024;
-
 const caceAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY);
+var localDb = [];
 
-app.listen(PORT, () => console.log(`Live at port: ${PORT}`));
+app.get("/todos", (req, res)=> {
+    res.json(localDb);
+});
+
+app.post("/todos", (req, res)=> {
+   var reqTodo = req.body.todo;
+   var newTodo = {"Date": new Date(), "Todo": reqTodo}
+   localDb.push(newTodo);
+   res.json(newTodo);
+});
+
+app.get("/", (req, res)=> {
+    res.json({"App Name": "Cace AI & Todos", "Author": "John Caleb",})
+});
 
 app.post("/cace", async (req, res) => {
     try {
@@ -45,3 +63,5 @@ app.post("/cace", async (req, res) => {
 app.get("/cace", (req, res) => {
     res.send("cace is here! LFG!");
 });
+
+app.listen(PORT, () => console.log(`Live at port: ${PORT}`));
