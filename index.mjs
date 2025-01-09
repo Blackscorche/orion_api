@@ -21,15 +21,22 @@ app.get("/todos", (req, res)=> {
     res.json(localDb);
 });
 
+app.get("/todos/:id", (req, res)=> {
+    const lookId = req.params.id;
+    const nePar = parseInt(lookId);
+    const dbProp = localDb.find(p => {return p => p.id === nePar});
+    res.json(dbProp);
+});
+
 app.post("/todos", (req, res)=> {
    var reqTodo = req.body.todo;
-   var newTodo = {"Date": new Date(), "Todo": reqTodo}
+   var newTodo = {"Id": Date.now(), "Todo": reqTodo}
    localDb.push(newTodo);
    res.json(newTodo);
 });
 
 app.get("/", (req, res)=> {
-    res.json({"App Name": "Cace AI & Todos", "Author": "John Caleb",})
+    res.json({"App Name": "Cace AI & Todos", "Author": "John Caleb","Path": "todos"})
 });
 
 app.post("/cace", async (req, res) => {
