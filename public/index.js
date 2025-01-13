@@ -91,6 +91,6 @@ app.post("/cace", (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     }
 }));
 app.get("/cace", (req, res) => {
-    res.send("cace is here! LFG!");
+    res.json({ "name": "cace Entry" });
 });
 app.listen(PORT, () => console.log(`Live at port: ${PORT}`));

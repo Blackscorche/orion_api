@@ -1,4 +1,4 @@
-import express, { Express, Request, Response } from "express";
+import express, { Express, NextFunction, Request, Response } from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import morgan from "morgan";
@@ -14,7 +14,7 @@ app.use(morgan("dev"));
 dotenv.config();
 
 const PORT : number = 2024;
-const caceAI : any = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY || '');
+const caceAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY || '');
 var localDb: Array<Todo> = [];
 
 interface Todo {
@@ -73,7 +73,7 @@ app.post("/cace", async (req: Request, res: Response) => {
 });
 
 app.get("/cace", (req: Request, res: Response) => {
-    res.send("cace is here! LFG!");
+    res.json({"name": "cace Entry"});
 });
 
 app.listen(PORT, () => console.log(`Live at port: ${PORT}`));

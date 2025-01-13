@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "start": "nodemon src/index.ts",
+    "start": "nodemon public/index.js",
     "build": "rimraf public && tsc",
     "ts.check": "tsc --project tsconfig.json",
     "add-build": "git add public",
@@ -14,7 +14,7 @@
       "build",
       "add-build"
   ],
-  "author": "John Caleb",
+  "author": "John Caleb <calebjohn3112@gmail.com>",
   "license": "ISC",
   "description": "",
   "dependencies": {
