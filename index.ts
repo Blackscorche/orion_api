@@ -30,11 +30,16 @@ app.get("/", (req: Request, res: Response)=> {
 
 app.post("/chat", async (req: Request, res: Response) => {
     try {
-        const model = caceAI.getGenerativeModel({ model: process.env.GEMINI_MODEL || '' });
+        const { message, history } = req.body;
+
+        if (!message) {
+            return res.status(400).json({ error: "Message is required" });
+        }
+
+        const model = caceAI.getGenerativeModel({ model: process.env.GEMINI_MODEL || 'gemini-pro' });
         const msg = model.startChat({
-            history: req.body.history,            
+            history: history || [],            
         });
-        const message = req.body.message;
 
         const msgRes = await msg.sendMessageStream(message);
 

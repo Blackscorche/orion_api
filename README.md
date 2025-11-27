@@ -37,7 +37,7 @@ The API will run on port 2024.
 ```json
 {
   "message": "Your message here",
-  "history": []
+  "history": []  // optional
 }
 ```
 
@@ -48,7 +48,7 @@ The API will run on port 2024.
 ```bash
 curl -X POST http://localhost:2024/chat \
   -H "Content-Type: application/json" \
-  -d '{"message": "Hello, how are you?", "history": []}'
+  -d '{"message": "Hello, how are you?"}'
 ```
 
 ### Example with conversation history
