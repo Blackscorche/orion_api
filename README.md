@@ -12,7 +12,7 @@ npm install
 2. Create a `.env` file in the root directory:
 ```env
 GOOGLE_API_KEY=your_google_api_key_here
-GEMINI_MODEL=gemini-pro
+GEMINI_MODEL=gemini-2.5-pro
 ```
 
 3. Build the project:

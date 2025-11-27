@@ -33,10 +33,11 @@ app.post("/chat", async (req: Request, res: Response) => {
         const { message, history } = req.body;
 
         if (!message) {
-            return res.status(400).json({ error: "Message is required" });
+            res.status(400).json({ error: "Message is required" });
+            return;
         }
 
-        const model = caceAI.getGenerativeModel({ model: process.env.GEMINI_MODEL || 'gemini-pro' });
+        const model = caceAI.getGenerativeModel({ model: process.env.GEMINI_MODEL || 'gemini-1.5-flash' });
         const msg = model.startChat({
             history: history || [],            
         });
@@ -61,4 +62,4 @@ app.post("/chat", async (req: Request, res: Response) => {
     }
 });
 
-app.listen(PORT, () => console.log(`Live at port: ${PORT}`));
+app.listen(PORT, () => console.log(`Cace AI API running at http://localhost:${PORT}`));
