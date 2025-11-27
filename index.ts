@@ -15,36 +15,20 @@ dotenv.config();
 
 const PORT : number = 2024;
 const caceAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY || '');
-var localDb: Array<Todo> = [];
-
-interface Todo {
-    Id: number,
-    Todo: string
-}
-
-app.get("/todos", (req: Request, res: Response)=> {
-    res.json(localDb);
-});
-
-app.get("/todos/:id", (req: Request, res: Response)=> {
-    const lookId = req.params.id;
-    const nePar = parseInt(lookId);
-    const dbProp = localDb.find(p => p.Id === nePar);
-    res.json(dbProp);
-});
-
-app.post("/todos", (req: Request, res: Response)=> {
-   var reqTodo = req.body.todo; 
-   var newTodo : Todo = {"Id": Date.now(), "Todo": reqTodo}
-   localDb.push(newTodo);
-   res.json(newTodo);
-});
 
 app.get("/", (req: Request, res: Response)=> {
-    res.json({"App Name": "Cace AI & Todos", "Author": "John Caleb","Paths": ["/todos", "/"]});
+    res.json({
+        "name": "Cace AI API",
+        "author": "John Caleb",
+        "description": "AI chat API powered by Google Gemini",
+        "endpoints": {
+            "/": "API information",
+            "/chat": "POST - Send message to AI and get streaming response"
+        }
+    });
 });
 
-app.post("/cace", async (req: Request, res: Response) => {
+app.post("/chat", async (req: Request, res: Response) => {
     try {
         const model = caceAI.getGenerativeModel({ model: process.env.GEMINI_MODEL || '' });
         const msg = model.startChat({
@@ -65,15 +49,11 @@ app.post("/cace", async (req: Request, res: Response) => {
 
         res.end(); // End the response when the stream is finished
     } catch (error) {
-        console.error("Error in /cace route:", error);
+        console.error("Error in /chat route:", error);
         if (!res.headersSent) {
-            res.status(500).send("An error occurred");
+            res.status(500).json({ error: "An error occurred processing your request" });
         }
     }
-});
-
-app.get("/cace", (req: Request, res: Response) => {
-    res.json({"name": "cace Entry"});
 });
 
 app.listen(PORT, () => console.log(`Live at port: ${PORT}`));
